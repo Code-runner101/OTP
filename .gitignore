@@ -1,0 +1,10 @@
+target/
+.m2/
+logs/
+otp-codes.txt
+otp-email-emulator.log
+otp-sms-emulator.log
+otp-telegram-emulator.log
+*.iml
+.idea/
+.DS_Store

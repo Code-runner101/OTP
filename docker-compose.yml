@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: otp-postgres
+    environment:
+      POSTGRES_DB: otp_service
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - otp_postgres_data:/var/lib/postgresql/data
+
+  smpp-sim:
+    image: bitsensedev/smpp-sim:latest
+    container_name: otp-smpp-sim
+    ports:
+      - "2775:2775"
+      - "8989:8989"
+    volumes:
+      - ./smppsim.props:/smppsim/conf/smppsim.props:ro
+
+volumes:
+  otp_postgres_data:
